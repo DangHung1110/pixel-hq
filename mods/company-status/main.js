@@ -524,7 +524,7 @@ export default class WorkspaceStatus extends View {
       .child(
         chip(h_flex(), t)
           .id("btn-hotkeys")
-          .tooltip("Configure Hotkeys")
+          .tooltip("View keyboard shortcuts")
           .on_click(() => run("mod.open", { name: "company-hotkeys" }))
           .child("HOTKEYS")
       )
