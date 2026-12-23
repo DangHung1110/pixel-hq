@@ -374,6 +374,16 @@ export default class CompanySwitcher extends View {
                         ),
                     );
                 }),
+              )
+              .when(Boolean(this.filter) && list.length === 0, (el) =>
+                el.child(
+                  div()
+                    .p(8)
+                    .font_family(MONO)
+                    .text_size(11)
+                    .text_color("#6c7086")
+                    .child(`No floor matches "${this.input.value().trim()}"`),
+                ),
               ),
           )
           .child(
