@@ -95,10 +95,11 @@ function menuIcon(command, args) {
   return `mods/company-menu/${name}.svg`;
 }
 
-function formatShortcut(keys, mac) {
+function formatShortcut(keys, platform) {
+  const mac = platform === "macos";
   const labels = mac
     ? { control: "⌃", alt: "⌥", shift: "⇧", platform: "⌘", function: "Fn" }
-    : { control: "Ctrl", alt: "Alt", shift: "⇧", platform: "Super", function: "Fn" };
+    : { control: "Ctrl", alt: "Alt", shift: "⇧", platform: platform === "windows" ? "Win" : "Super", function: "Fn" };
   const modifier = new Map([
     ["ctrl", "control"], ["alt", "alt"], ["shift", "shift"], ["fn", "function"],
     ["cmd", "platform"], ["super", "platform"], ["win", "platform"],
@@ -147,7 +148,7 @@ function shortcut(name, args) {
   // `pane.split:right` binds pane.split with { direction: "right" }.
   const value = args && Object.values(args)[0];
   const k = keys().find((b) => b.section === "global" && (b.action === name || b.action === `${name}:${value}`));
-  return formatShortcut(k?.keys, window()?.platform === "macos");
+  return formatShortcut(k?.keys, window()?.platform);
 }
 
 export default class Menu extends View {
