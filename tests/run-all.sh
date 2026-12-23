@@ -56,10 +56,17 @@ node "$SCRIPT_DIR/test-music-timer.test.js"
 echo ""
 node "$SCRIPT_DIR/test-status-telemetry.test.js"
 echo ""
-bash "$SCRIPT_DIR/test-live-e2e.test.sh"
+LIVE_NOTE=""
+if command -v hc >/dev/null 2>&1; then
+  bash "$SCRIPT_DIR/test-live-e2e.test.sh"
+else
+  LIVE_NOTE="test-live-e2e needs the hc command"
+  echo "SKIPPED: $LIVE_NOTE"
+fi
 echo ""
 bash "$SCRIPT_DIR/test-live-mod-visual.sh"
 echo ""
 echo "=========================================="
 echo "    ALL TEST SUITES PASSED SUCCESSFULLY   "
+if [ -n "$LIVE_NOTE" ]; then echo "    SKIPPED: $LIVE_NOTE"; fi
 echo "=========================================="
