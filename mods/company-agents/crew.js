@@ -6,18 +6,19 @@ const run = (exec, cwd, args, timeout = 8000) =>
 
 const parseStatus = (out) => {
   const files = new Set();
-  for (const line of String(out ?? "").split(/\r?\n/)) {
-    if (line.length < 4) continue;
-    let p = line.slice(3);
-    const arrow = p.indexOf(" -> ");
-    if (arrow >= 0) p = p.slice(arrow + 4);
-    files.add(p.replace(/^"|"$/g, ""));
+  const entries = String(out ?? "").split("\0");
+  for (let i = 0; i < entries.length; i++) {
+    const entry = entries[i];
+    if (entry.length < 4 || entry[2] !== " ") continue;
+    files.add(entry.slice(3));
+    // In porcelain -z, a rename or copy puts the source after the destination.
+    if (/[RC]/.test(entry.slice(0, 2))) i++;
   }
   return files;
 };
 
 async function statusFor(exec, top) {
-  const args = ["status", "--porcelain=v1"];
+  const args = ["status", "--porcelain=v1", "-z"];
   const opts = { cwd: top, timeout: 8000 };
   try {
     let r = await exec("git", ["--no-optional-locks", ...args], opts);
